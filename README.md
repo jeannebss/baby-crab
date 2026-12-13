@@ -1,7 +1,9 @@
 # Baby-crab
 > diving into the robotic world with a cute crab :P
 
-A low-cost, open-source legged crab robot that I design, 3D print, wire and program myself, to learn robotics end to end. Once it walks, it moves onto my desk as a camera-based focus companion.
+**Build it to learn robotics. Keep it to stay focused.**
+
+An affordable (under ~250 CHF), open-source legged crab robot that I design, 3D print, wire and program myself, to learn robotics end to end. Once it walks, it moves onto my desk as a camera-based focus companion.
 
 ## Status
 
@@ -10,13 +12,14 @@ A low-cost, open-source legged crab robot that I design, 3D print, wire and prog
 
 ## The crab
 
-- **Body:** a crab-style hexapod. 4 to 6 legs, 6 targeted, each with 3 joints (hip, shoulder, knee), plus 2 front claws with 1 servo each, and a wrist servo each added in v3. That's 22 servos with 6 legs.
+- **Body:** a crab-style hexapod. 4 to 6 legs, 6 targeted, each with 3 joints (hip, shoulder, knee), plus 2 front claws with 1 servo each (and a wrist servo each in v4), and a pan-tilt head. That's 24 servos with 6 legs.
+- **Walking:** always sideways, like a real crab. It turns in place to choose its direction, and its head turns to look where it's going.
 - **Brain:** Seeed XIAO ESP32-S3 Sense (Wi-Fi, BLE, camera) handles real-time control.
 - **Heavy lifting:** vision (OpenCV, MediaPipe, YOLO) runs on the laptop. The robot talks to it in JSON over WebSocket/UDP on Wi-Fi.
 
-## v1: focus companion
+## The focus companion (v2)
 
-The phone goes away, and the crab keeps an eye on the session:
+Once it walks (v1), the crab becomes a focus companion. The phone goes away, and the crab keeps an eye on the session:
 
 - starts work sessions
 - notices when I leave or pick up my phone
@@ -29,13 +32,14 @@ Optional: voice commands ("start session", "break") through its microphone. No i
 
 ## Hardware (planned)
 
-- 3-DOF legs + claw servos, driven by 2 × PCA9685
-- Seeed XIAO ESP32-S3 Sense
-- IMU, downward-facing distance sensors so it never walks off the desk, OLED for the eyes
+- 3-DOF legs, claw servos and a pan-tilt head, driven by 2 × PCA9685
+- Seeed XIAO ESP32-S3 Sense, in the head
+- IMU, distance sensors (down so it never walks off the desk, sideways for obstacles), OLED for the eyes
 - Small speaker for its voice, microphone on the XIAO
 - 2S battery (2 × 18650) with BMS, main switch and step-down converters
+- Tidy perfboard wiring in v1, then a custom PCB in v2: no pile of cables
 
-Designed once for the final crab: v2, v3 and v4 parts are independent add-ons that plug into v1, without replacing anything. Full list and budget: [docs/bom.md](docs/bom.md).
+Designed once for the final crab: v3, v4 and v5 are independent add-ons on top of v1 + v2, without replacing anything. Full list and budget: [docs/bom.md](docs/bom.md).
 
 ## How it's built
 
@@ -45,15 +49,18 @@ Nothing gets printed before it works in simulation:
 
 ## Roadmap
 
-- [ ] **v1: desk companion**
+- [ ] **v1: walker:** walks sideways safely on the desk, without cables
   - [ ] Tools, first 3-DOF leg in CAD, inverse kinematics
   - [ ] Leg checked in MuJoCo, then one real leg
-  - [ ] Full crab walking on battery
-  - [ ] Vision on the laptop
-  - [ ] Focus companion behaviours and voice
-- [ ] **v2: floor exploration:** visual SLAM and navigation to find me in the flat
-- [ ] **v3: vision-guided grasping:** the claws pick up small, light objects and bring them back
-- [ ] **v4: autonomous docking:** when its battery runs low, the crab walks back to its charging dock on its own
+  - [ ] Full crab walking on battery, edge and obstacle sensors
+  - [ ] Head camera streaming to the laptop, looking where it walks
+- [ ] **v2: companion:** helps me focus
+  - [ ] Claws, OLED eyes and voice
+  - [ ] Custom PCB
+  - [ ] Focus companion behaviours, tested by students
+- [ ] **v3: floor exploration:** visual SLAM and navigation to find me in the flat
+- [ ] **v4: vision-guided grasping:** the claws pick up small, light objects and bring them back
+- [ ] **v5: autonomous docking:** when its battery runs low, the crab walks back to its charging dock on its own
 - **Maybe later:** a bigger screen, an RL-learned gait, several crabs talking to each other
 
 ## Repository structure
