@@ -68,7 +68,7 @@ Torque check: the **most loaded leg** of the tripod (not mass ÷ 3), at 5 V and 
 
 | Ref | Part | Qty | Version | Role | Source | Est. total | Status | Notes |
 |---|---|---|---|---|---|---|---|---|
-| A1 | Micro servo MG90S, metal gears | 21 (18 + 3 spares) | v1 | Leg joints (hip, shoulder, knee) | Online | 53–67 | to buy | Buy all from the same batch, only after the leg passes the simulation |
+| A1 | Micro servo MG90S, metal gears | 21 (18 + 3 spares) | v1 | Leg joints (hip, shoulder, knee) | Online | 53–67 | to buy | Buy all from the same batch (with A2), after a pessimistic hand torque check (torque at 4.8 V, clear margin). Borderline → a stronger servo of the same size |
 | A2 | Micro servo MG90S, metal gears | 2 | v2 | Claw grip (open/close): expressions in v2, grasping in v4 | Online | 5–7 | to buy | Same batch as A1. Metal gears so they can hold objects in v4 |
 | A3 | Micro servo MG90S, metal gears | 2 | v4 | Claw wrist (tilt) | Online | 5–7 | to buy | Mounting points planned in the v2 claw design |
 | A4 | Micro servo SG90, 9 g | 2 | v1 | Head pan (left–right, ±90°) and tilt (up–down) | SPH | 4 (2.00 each, SPH) | to buy | The camera is light, so plastic gears are enough and save weight at the front |
@@ -87,7 +87,7 @@ Torque check: the **most loaded leg** of the tripod (not mass ÷ 3), at 5 V and 
 | C8 | TCA9548A I²C multiplexer | 1 | v1 | Connects up to 8 VL53L0X on 2 wires | Online | ~3 | to buy | Later sensors just plug into a free port, in any order. Saves GPIO: the XIAO only has 11 |
 | C9 | OLED display 128×64 | 1 | v2 | Expressive eyes | SPH | 3 (SPH) | to buy | |
 | C10 | MAX98357A I²S amplifier | 1 | v2 | Drives the speaker | Online | 3–6 | to buy | 3 GPIO (BCLK, LRC, DIN). Powered from the 5 V logic rail |
-| C11 | Small speaker, 8 Ω, 1–2 W (~20–28 mm) | 1 | v2 | Voice ("Work!"), sounds, beeps | Online or SPH | 2–4 | to buy | Grille in the shell, facing forward |
+| C11 | Small speaker, 8 Ω, 1–2 W (~20–28 mm) | 1 | v2 | Voice ("Work!"), sounds, beeps | Online | 2–4 | to buy | Grille in the shell, facing forward |
 | C12 | Force-sensitive resistor (FSR), small | 2 | v4 | Contact sensing inside the claws | Online | 10–20 | to buy | Analog inputs on the XIAO: use ADC1 pins (A0–A3), ADC2 does not work while Wi-Fi is on |
 | C13 | Custom carrier PCB (designed in KiCad) | 5 boards, up to 2 orders | v2 | Replaces the v1 perfboard: servo drivers, power, multiplexer, connectors | Online PCB maker | 15–35 | to buy | Designed for the final circuit, with connectors for v3–v5 (sensor ports, accessory port, FSR inputs, dock contacts). Sits in the body; one small cable to the XIAO in the head |
 | C14 | Perfboard, pin headers, JST connectors | 1 lot | v1 | Tidy soldered prototype wiring, hidden in the shell | SPH | incl. P7 | to buy | Each leg unplugs with its own connector |
@@ -104,7 +104,7 @@ Torque check: the **most loaded leg** of the tripod (not mass ÷ 3), at 5 V and 
 | P4 | 18650 charger | 1 | v1 | Charging | Online | 8–12 | to buy | Skip if you already have one |
 | P5 | Step-down converter, 8–10 A | 2 | v1 | Servo rails, one per PCA9685, set to 6 V | Online | 12–20 | to buy | 24 servos can peak well above 10 A together. 6 V gives ~20 % more servo torque than 5 V |
 | P6 | Adjustable step-down DC-DC, 3 A | 1 | v1 | 5 V logic rail: ESP32 (and speaker amplifier in v2) | SPH | 1 (SPH) | to buy | Separate rail so servo current peaks do not reset the ESP32 |
-| P7 | XT30 connectors, main switch, capacitors, wires | 1 lot | v1 | Battery connector, main switch, wiring | SPH | 5–8 | to buy | XT30 0.50 each, switch 0.30 (SPH). The main switch is mandatory; check its current rating |
+| P7 | XT30 connectors, main switch, capacitors, wires | 1 lot | v1 | Battery connector, main switch, wiring | SPH + online | 5–10 | to buy | XT30 0.50 each, 470 µF capacitors (SPH). The main switch is mandatory and must be rated ≥ 15 A: a small slide switch is far too weak. Silicone wire (18 AWG power, 24–26 AWG signals) online |
 | P8 | Resistor divider (2 resistors) | 1 | v1 | Battery voltage measurement on an ADC1 pin | SPH | ~0 | to buy | Lets the crab know its battery level; needed for docking in v5 |
 | P9 | USB-C 2S charging module | 1 | v3 | Charge without removing the cells | Online | 5–10 | to buy | Space for it planned in the shell from v1. Use only one charger at a time (this one or the dock) |
 
@@ -144,10 +144,10 @@ Torque check: the **most loaded leg** of the tripod (not mass ÷ 3), at 5 V and 
 
 ## When to buy
 
-1. **Now (not affected by the simulation):** ESP32-S3 Sense, 2 × PCA9685, IMU, 4 VL53L0X (edges + sides), I²C multiplexer, 2 SG90 for the head, power parts (P1, P3–P8), perfboard and connectors.
-2. **For the first real leg:** 4–6 MG90S to test with (they become spares later).
-3. **After the leg passes the simulation:** the remaining leg MG90S (A1), all from one batch.
-4. **Before v2:** claw servos (A2), OLED, amplifier + speaker, then the PCB once the circuit works.
+1. **Online, in one order:** all v1 parts that the local shop doesn't have, including the leg servos (A1) chosen from the hand torque check, plus the claw servos (A2) from the same batch, the amplifier and the speaker (v2).
+2. **Locally, once the CAD is done:** sensors, SG90s, connectors, perfboard, screws (lengths known from the CAD), OLED.
+3. **Branded 18650 cells (P1):** from a local shop, never unbranded online cells.
+4. **Before v2:** the PCB, once the perfboard circuit works.
 5. **Before v3:** C2, P2, P9. **Before v4:** A3, C7, C12, F4. **Before v5:** D1–D5. Already designed in, so nothing else changes.
 
 ## Independent add-ons
