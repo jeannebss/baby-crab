@@ -33,7 +33,7 @@ v1 and v2 are built in order. v3, v4 and v5 are **independent add-ons**: each on
 | Shipping and contingency | 15–25 | |
 | **Total** | **~240–370** | |
 
-**Main budget risk: weight.** The final crab carries 24 servos, a battery, a speaker and several sensors: roughly 650–850 g. The full final mass goes into MuJoCo from day one. If the MG90S don't hold it with margin, the 18 leg servos change to a stronger servo *before* buying them: roughly +50–100 CHF (more for serial-bus servos).
+**Main budget risk: weight.** The final crab carries 24 servos, a battery, a speaker and several sensors: roughly 880 g, ~930–985 g with the reserve (see the mass budget below). The full final mass goes into MuJoCo from day one. If the MG90S don't hold it with margin, the 18 leg servos change to a stronger servo *before* buying them: roughly +50–100 CHF (more for serial-bus servos).
 
 ## Weight and balance
 
@@ -47,22 +47,46 @@ Design rules:
 
 Torque check: the **most loaded leg** of the tripod (not mass ÷ 3), at 5 V and 6 V, with a target of **≤ 50–60 % of the servo torque** for continuous walking.
 
-**Mass budget** (to fill in from datasheets, then from the scale):
+**Mass budget** (first estimate from datasheets and shop listings, 16 Dec 2026; to be replaced by the scale). Rule: when sources disagree, take the heavier value. `~` = estimate without a source.
 
-| Part | Qty | g each | g total | Position (front / centre / back) |
-|---|---|---|---|---|
-| MG90S (legs, claws) | 22 | | | |
-| SG90 (head) | 2 | | | front |
-| XIAO ESP32-S3 Sense + camera | 1 | | | front (head) |
-| PCA9685 (or custom PCB) | 2 | | | |
-| 18650 cells | 2 (4) | | | back |
-| BMS + holder | 1 | | | |
-| Converters | 3 | | | |
-| Sensors (IMU, VL53L0X, multiplexer) | | | | |
-| OLED, amplifier, speaker | | | | |
-| Wiring, connectors, screws | | | | |
-| Printed parts | | | | |
-| **Total** | | | | |
+| Part | Qty | g each | g total | Position | Source |
+|---|---|---|---|---|---|
+| MG90S (legs) | 18 | 13.4 | 241.2 | sides (legs) | [datasheet](https://w3.braude.ac.il/wp-content/uploads/2021/03/MG90.pdf), [components101](https://components101.com/motors/mg90s-metal-gear-servo-motor) |
+| MG90S (claws, v2) | 2 | 13.4 | 26.8 | front | same |
+| SG90 (head pan-tilt) | 2 | 9.0 | 18.0 | front (neck) | [M5Stack](https://docs.m5stack.com/en/accessory/SG90_Servo) |
+| XIAO ESP32-S3 Sense + camera | 1 | 6.6 | 6.6 | front (head) | [Bastelgarage](https://www.bastelgarage.ch) (6.6 g), TinyTronics (6 g) |
+| PCA9685 board (with headers + terminal) | 2 | 9.0 | 18.0 | centre | [Pimoroni / Adafruit 815](https://shop.pimoroni.com/en-ch/products/adafruit-16-channel-12-bit-pwm-servo-driver) |
+| 18650 cell (Samsung 35E, max) | 2 | 50.0 | 100.0 | back | [Samsung 35E spec](https://cdn.shopify.com/s/files/1/0613/3327/4870/files/35eDatasheet.pdf) (Molicel P28A: 46 g) |
+| 2 × 18650 holder | 1 | 15.5 | 15.5 | back | [DFRobot FIT0538](https://www.dfrobot.com/product-1695.html) |
+| 2S BMS 15 A | 1 | 3.0 | 3.0 | back | [Quartz Components](https://quartzcomponents.com/products/2s-15a-7-4v-nmc-li-ion-battery-protection-board-bms-module) |
+| Step-down 8 A (XL4016, with heatsink) | 2 | 45.0 | 90.0 | back / centre | [Envistia](https://support.envistiamall.com/?p=348) (45 g; 65–78 g for other versions) |
+| Step-down 3 A (logic) | 1 | ~10 | 10.0 | centre | ~ |
+| Main switch ≥ 15 A DC | 1 | ~10 | 10.0 | back | ~ |
+| XT30 pair | 1 | ~2 | 2.0 | back | ~ |
+| Capacitors 470–1000 µF | 4 | ~1 | 4.0 | centre | ~ |
+| VL53L0X breakout | 4 | 1.3 | 5.2 | sides | [Adafruit 3317](https://www.adafruit.com/product/3317) |
+| TCA9548A breakout | 1 | 1.8 | 1.8 | centre | [Core Electronics ADA2717](https://core-electronics.com.au/catalog/product/view/sku/ADA2717) |
+| MPU6050 (GY-521) | 1 | 1.8 | 1.8 | centre | [OpenELAB](https://openelab.io/products/mpu6050-gy521-six-axis-sensor) |
+| OLED 0.96" 128×64 (v2) | 1 | 5.0 | 5.0 | front | [Waveshare 0.96" OLED (A)](https://www.waveshare.com/0.96inch-oled-a.htm) |
+| MAX98357A amplifier (v2) | 1 | 1.2 | 1.2 | centre | [Adafruit 3006](https://www.adafruit.com/product/3006) |
+| Speaker 28 mm 8 Ω (v2) | 1 | 6.0 | 6.0 | front | [Adafruit 1890](https://www.adafruit.com/products/1890) |
+| Perfboard ~14 × 7 cm | 1 | ~10 | 10.0 | centre | ~ |
+| Silicone feet | 6 | ~1 | 6.0 | sides (feet) | ~ |
+| Printed legs (coxa + femur + tibia + foot, PETG) | 6 | ~18 | 108.0 | sides | ~ to replace with the CAD mass |
+| Printed chassis + lid | 1 | ~100 | 100.0 | centre | ~ to replace with the CAD mass |
+| Printed head | 1 | ~15 | 15.0 | front | ~ |
+| Printed claws (v2) | 2 | ~10 | 20.0 | front | ~ |
+| **Subtotal** | | | **825** | | |
+| Wiring, connectors, screws, horns (~7 %) | | | ~58 | | ~ |
+| **Estimated total** | | | **~883** | | |
+| Reserve (add-ons, errors) | | | +50–100 | | |
+| **Mass for the torque check (M)** | | | **~935–985** | | |
+
+**What the table says:**
+- **~930–985 g, above the first guess of 650–850 g.** The torque check must use this value.
+- **Servos: ~286 g (~1/3 of the crab)**. The printed parts (~243 g) are the most uncertain line: replace them with the CAD masses.
+- **The two 8 A converters weigh ~90 g**, about as much as the two cells. Smaller converters would save ~50–60 g, if the current calculation allows it.
+- v1 alone (without the claws, OLED, amplifier, speaker and printed claws) is ~60 g lighter.
 
 ## Actuators
 
