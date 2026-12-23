@@ -10,7 +10,7 @@ An open-source, 6-legged crab robot that I'm building to learn robotics end to e
 🚧 Work in progress. The robot is not built yet.
 
 - [x] Component list and mass estimate
-- [ ] Leg parts in CAD: coxa ✅, femur ✅, tibia in progress
+- [x] Leg parts in CAD: coxa ✅, femur ✅, tibia ✅
 - [ ] One real leg
 - [ ] Full crab walking
 
